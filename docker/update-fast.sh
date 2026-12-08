@@ -14,7 +14,8 @@ cd "$ROOT_DIR"
 
 # Pull new changes from git
 echo "⏬ Pulling from git repository..."
-git pull origin $(git rev-parse --abbrev-ref HEAD)
+GIT_SAFE="git -c safe.directory=*"
+$GIT_SAFE pull origin $($GIT_SAFE rev-parse --abbrev-ref HEAD)
 
 # Fix permissions
 echo "🔐 Setze Dateiberechtigungen..."
